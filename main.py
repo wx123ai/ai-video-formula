@@ -40,6 +40,14 @@ def main() -> int:
     if not 1 <= len(ENTRY) <= 1000 or not ENTRY.strip():
         print("entry must be 1-1000 characters", file=sys.stderr)
         return 1
+    # Completeness: every part of the formula must survive in the text.
+    required = (
+        "TEMPLATE:", "CHARACTER:", "SOUND:", "QUALITY:", "WORKFLOW:",
+        "TOOLS:", "S1", "S2", "S3", "CARRY-OVER:",
+    )
+    if any(marker not in ENTRY for marker in required):
+        print("entry is missing a required formula section", file=sys.stderr)
+        return 1
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.txt"

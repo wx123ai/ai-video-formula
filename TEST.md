@@ -28,6 +28,10 @@ not only white space.
 - `MAKEFUN_OUTPUT_DIR=/tmp/vf1 python3 main.py` — wrote entry.txt
 - `MAKEFUN_OUTPUT_DIR=/tmp/vf2 python3 main.py` — wrote entry.txt
 - `cmp /tmp/vf1/entry.txt /tmp/vf2/entry.txt` — BYTE-IDENTICAL: yes
+- Revision: `main.py` gained a completeness check (all ten formula
+  sections — TEMPLATE, CHARACTER, SOUND, QUALITY, WORKFLOW, TOOLS,
+  S1, S2, S3, CARRY-OVER — must be present); re-tested twice after
+  the edit, output unchanged, same SHA-256.
 - SHA-256 of /output/entry.txt: a9bd08f89dce003c5be24b33d712890f7ed35ebd41be42e325ccd9b3299c17a3
 - `main.py` uses stdlib only (`os`, `sys`, `pathlib`); no network, no
   randomness, no clock.
